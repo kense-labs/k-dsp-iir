@@ -1,4 +1,4 @@
-namespace core;
+namespace dsp_iir_core;
 
 import std;
 
