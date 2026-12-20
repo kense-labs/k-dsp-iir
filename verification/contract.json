@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 一阶递归 IIR 低通滤波器，以千分比平滑系数 alpha 递归更新状态并拒绝不稳定极点(|1-alpha|>=1)。",
+  "domain": "滤波系数 alpha(-10..1100)与阶跃/静音样本共 24 组 IIR 验证。",
+  "mutant": [
+    "    if alpha_milli <= 0 || alpha_milli > 1000 {",
+    "    if alpha_milli <= 0 || alpha_milli > 1500 {"
+  ]
+}
