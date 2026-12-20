@@ -9,5 +9,8 @@ fn main() {
     let e = dsp_iir::filter_sample(st, 1000, 1200);
     assert(!e.ok && e.rc == 1 && st.samples == 1);
     assert(dsp_iir::iir_diagnostic(e.rc) == "unstable_iir_coefficient");
+    assert(dsp_iir::iir_diagnostic(0) == "ok");
+    assert(dsp_iir::iir_diagnostic(1) == "unstable_iir_coefficient");
+    assert(dsp_iir::iir_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
