@@ -14,13 +14,13 @@ struct IirOutput {
     y:  i64  = 0,
 }
 
-fn iir_diagnostic(rc: i64) -> const u8[:] {
+inline fn iir_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unstable_iir_coefficient"; }
     return "unknown_error";
 }
 
-fn filter_sample(st: IirState&, x: i64, alpha_milli: i64) -> IirOutput {
+inline fn filter_sample(st: IirState&, x: i64, alpha_milli: i64) -> IirOutput {
     if alpha_milli <= 0 || alpha_milli > 1000 {
         return IirOutput { ok: false, rc: 1, .. };
     }
